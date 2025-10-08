@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="calculator.css">
     <title>Calculator</title>
+    <style>
+        /* Optional small style for the counter */
+        .view-counter {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            background: #222;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -33,33 +48,51 @@
         </div>
     </div>
 
+    <!-- View counter display -->
+    <div class="view-counter">
+        👁️ Views: <span id="viewCount">0</span>
+    </div>
 
     <script>
        let outputscreen = document.getElementById("output-screen"); 
 
        function display(num) {
-        outputscreen.value += num;
-        
+           outputscreen.value += num;
        }
 
        function calculate() {
-        try{
-            outputscreen.value = eval(outputscreen.value);
-        }
-        catch(err)
-        {
-            alert("invalid")
-        }
-        
+           try {
+               outputscreen.value = eval(outputscreen.value);
+           } catch (err) {
+               alert("Invalid");
+           }
        }
-       function Clear(){
-        outputscreen.value = "";  
+
+       function Clear() {
+           outputscreen.value = "";  
        }
+
        function del() {
-        outputscreen.value = outputscreen.value.slice(0,-1);
+           outputscreen.value = outputscreen.value.slice(0, -1);
        }
 
+       // ------- VIEW COUNTER SCRIPT -------
+       let views = localStorage.getItem("pageViews");
+       if (!views) {
+           views = 0;
+       } else {
+           views = parseInt(views, 10);
+       }
 
+       const hasVisited = localStorage.getItem("hasVisited");
+
+       if (!hasVisited) {
+           views++;
+           localStorage.setItem("pageViews", views);
+           localStorage.setItem("hasVisited", "true");
+       }
+
+       document.getElementById("viewCount").innerText = views;
     </script>
 
 </body>

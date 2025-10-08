@@ -67,3 +67,24 @@ button{
 .equ:hover{
     background-color: rgb(152, 152, 152);
 }
+
+/* Only style the number itself, no background */
+.view-counter {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px; /* increase size if needed */
+    color: black; /* or any visible color */
+    font-weight: bold;
+    user-select: none;
+    z-index: 1000;
+    background: none; /* ensure no background */
+    padding: 0; /* remove padding */
+}
+
+
+.view-counter:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
